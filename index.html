@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrunal Shete | Physics Postgraduate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #ec4899;
+            --light: #f8fafc;
+            --dark: #0f172a;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+        
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            height: calc(100% - 24px);
+            width: 2px;
+            background-color: #e2e8f0;
+
+            
+        }
+
+        .testimonial-card:hover,
+        .certification-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.25);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+        }
+
+        :root {
+        --side-scale: 0.78;
+        --side-translate: 42%;
+        --depth-rotate: 15deg;
+        }
+        .carousel {
+        perspective: 1400px;
+        height: 22rem;
+        position: relative;
+        width: 24rem;
+        }
+        .slide {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 28rem;
+        transform-origin: center center;
+        transition: transform 0.6s ease, opacity 0.6s ease;
+        opacity: 0;
+        }
+        .software-slide {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 28rem;
+        transform-origin: center center;
+        transition: transform 0.6s ease, opacity 0.6s ease;
+        opacity: 0;
+        }
+        .card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 6px 28px rgba(0,0,0,.12);
+        text-align: center;
+        font: 600 1.125rem/1.4 "Inter", sans-serif;
+        }
+        .active  { transform: translate(-50%, -50%) scale(1);               opacity: 1;  z-index: 3; }
+        .left    { transform: translate(calc(-50% - var(--side-translate)), -50%) scale(var(--side-scale)) rotateY(var(--depth-rotate));  opacity: .55; z-index: 2; }
+        .right   { transform: translate(calc(-50% + var(--side-translate)), -50%) scale(var(--side-scale)) rotateY(calc(-1 * var(--depth-rotate))); opacity: .55; z-index: 2; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="fixed w-full bg-white shadow-sm z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center">
+            <div class="flex items-center">
+                <svg class="w-8 h-8 text-indigo-600" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L3 7L12 12L21 7L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 17L12 22L21 17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 12L12 17L21 12" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="text-xl font-bold text-indigo-600">Mrunal Shete</span>
+            </div>
+            <div class="hidden md:flex space-x-8 ml-auto">
+                <a href="#home" class="nav-link text-gray-700 hover:text-indigo-600">Home</a>
+                <!--<a href="#about" class="nav-link text-gray-700 hover:text-indigo-600">About</a>-->
+                <a href="#experience" class="nav-link text-gray-700 hover:text-indigo-600">Experience</a>
+                <a href="#projects" class="nav-link text-gray-700 hover:text-indigo-600">Projects</a>
+                <a href="#education" class="nav-link text-gray-700 hover:text-indigo-600">Education</a>
+                <a href="#skills" class="nav-link text-gray-700 hover:text-indigo-600">Skills</a>
+                <a href="#Certifications" class="nav-link text-gray-700 hover:text-indigo-600">Certifications</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-indigo-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 md:pt-40 md:pb-28 gradient-bg text-white">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                    Mrunal Shete
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-indigo-200 mb-4">
+                    Physics Postgraduate
+                </h2>
+                <p class="text-xl text-indigo-100 mb-8">
+                    Interested in energy-efficient memristive devices, neuromorphic systems and material science with hands-on experience in nanofabrication and device characterization.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-8 py-3 bg-white text-indigo-600 rounded-lg font-medium hover:bg-indigo-50 transition duration-300">
+                        Contact Me
+                    </a>
+                    <a href="https://substack.com/@mrunalshete" target="_blank" class="px-8 py-3 border-2 border-white text-white rounded-lg font-medium hover:bg-white hover:bg-opacity-10 transition duration-300">
+                        Blogs
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <img src="https://avatars.githubusercontent.com/u/210330202?v=4" alt="headshot image" class="rounded-full shadow-2xl border-4 border-white" />
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    About Me
+                </h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                    I’m a Physics postgraduate with hands-on experience in fabricating and characterizing neuromorphic memristive synaptic devices. I'm interested in scalable memory technologies, neuromorphic devices/computation, for sustainable future computation systems
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Summary</h3>
+                    <p class="text-gray-600 mb-6">
+                        My research focus is directed toward developing the next generation of energy-efficient computing systems using advanced emerging materials.
+                    <p class="text-gray-600 mb-4">
+                        I possess proficiency in the necessary advanced laboratory skills, including nanofabrication techniques, neuromorphic measurements (synaptic behavior modeling), and detailed materials analysis.
+                    </p>
+                    <p class="text-gray-600 mb-4">
+                        My broader academic and research interests are dedicated to integrating materials science and neuromorphic devices to successfully pioneer highly energy-efficient computing architectures.
+                    </p>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Research Interests</h3>
+                        <div class="flex flex-wrap justify-center gap-8">
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Neuromorphic Computing</span>
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Memristive devices</span>
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Machine Learning</span>
+                            <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Artificial Intelligence</span>
+                        </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">At a Glance</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-indigo-600 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-medium text-gray-700">Location</h4>
+                                <p class="text-gray-500">Mumbai, Maharashtra, India</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-indigo-600 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 10h.01M15 10h.01M19 10h.01"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-medium text-gray-700">Education</h4>
+                                <p class="text-gray-500">Vellore Institute of Technology</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-indigo-600 mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                            </svg>
+                            <div>
+                                <h4 class="font-medium text-gray-700">Specialization</h4>
+                                <p class="text-gray-500">Applied Physics</p>
+                            </div>
+                        </div>
+                            <div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Research Experience
+                </h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                    My research journey through device fabrication and characterization, analysis
+                </p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="max-w-3xl mx-auto">
+                <!-- Master Thesis Role  -->
+                <div class="timeline-item relative pl-8 mb-12">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Master Thesis</h3>
+                            <span class="text-indigo-600 font-medium">Centre for Functional Material Lab</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>2023 - 2024</span>
+                        </div>
+                        <div>
+                        <p class="text-gray-500 mb-4 text-left font-medium">
+                            Pb-free Cs<sub>3</sub>Cu<sub>2</sub>I<sub>5</sub> Optoelectronic Synaptic Device for Neuromorphic Application.
+                        </p>
+                        <ul class="text-gray-500 list-disc pl-5 space-y-1 text-left font-medium">
+                            <li>Designed and fabricated lead-free perovskite-based MIM devices</li>
+                            <li>Characterized device behavior using optical and electrical stimulations</li>
+                            <li>Conducted EPSC, IPSC, SRDP, SNDP, SVDP, etc neuromorphic measurements</li>
+                            <li>Assessed the device's energy efficiency (1.36pJ)  and reliability for neuromorphic computing applications</li>
+                        </ul>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- Previous Role -->
+                <div class="timeline-item relative pl-8 mb-12">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">S.E.T. Research</h3>
+                            <span class="text-indigo-600 font-medium">Centre for Functional Material Lab</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>2022 - 2023</span>
+                        </div>
+                        <p class="text-gray-500 text-left font-medium">
+                            Study of Resistive Switching and Neuromorphic Properties in graphene-turmeric-graphene based flexible devices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project-->
+    <section id="projects" class="py-16 bg-gray-50 text-gray-800 flex flex-col items-center">
+        <h2 class="text-3xl font-bold mb-6">Academic Projects</h2>
+
+        <div class="flex items-center justify-center gap-80 mb-2">
+            <button id="prev" class="bg-white border rounded-full p-4 shadow text-xl hover:bg-indigo-100">
+            <i class="ph ph-caret-left text-3xl"></i>
+            </button>
+
+            <div class="carousel" id="carousel">
+            <div class="slide" data-index="0"><div class="card">Advanced research on Integrated Energy systems </div></div>
+            <div class="slide" data-index="1"><div class="card">Origin of Raman Spectrum and its analysis </div></div>
+            <div class="slide" data-index="2"><div class="card">Controlled Nuclear Fusion: A Comprehensive Overview of Stellarators </div></div>
+            <div class="slide" data-index="3"><div class="card">Study of the formation of light nuclei by Big Bang Nucleosynthesis </div></div>
+            <div class="slide" data-index="4"><div class="card">Vacancy formation energy in silicon crystal through Quantum Espresso </div></div>
+            </div>
+
+            <button id="next" class="bg-white border rounded-full p-4 shadow text-xl hover:bg-indigo-100">
+            <i class="ph ph-caret-right text-3xl"></i>
+            </button>
+        </div>
+
+        <div class="w-96 max-w-full h-2 bg-gray-200 rounded-full overflow-hidden mt-1">
+            <div id="progress" class="h-full bg-indigo-500 w-0 transition-all"></div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Education
+                </h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                    Institutions that shaped my scientific outlook
+                </p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="max-w-3xl mx-auto">
+                <!-- Current Role -->
+                <div class="timeline-item relative pl-8 mb-12">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Masters (Physics)</h3>
+                            <span class="text-indigo-600 font-medium">Vellore Institute of Technology</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>2022 - 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Previous Role -->
+                <div class="timeline-item relative pl-8 mb-12">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Bachelor (Physics)</h3>
+                            <span class="text-indigo-600 font-medium">K. J. Somaiya</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>2019 - 2022</span>
+                        </div>
+                    </div>
+                </div>                
+                <!-- Previous Role -->
+                <div class="timeline-item relative pl-8 mb-12">
+                    <div class="absolute left-0 top-0 w-4 h-4 bg-indigo-600 rounded-full"></div>
+                    <div class="card bg-white p-6 rounded-xl border border-gray-100">
+                        <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                            <h3 class="text-xl font-semibold text-gray-800">Aircraft Maintainance Engineering</h3>
+                            <span class="text-indigo-600 font-medium">Bombay Flying Club</span>
+                        </div>
+                        <div class="flex items-center text-gray-500 mb-4">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>2018 - 2019 (left)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>        
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 bg-white w-full">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                Skills & Expertise
+            </h2>
+            <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                My toolbox for blending hands-on lab experience with data-driven analysis
+            </p>
+        </div>
+        
+        <!-- This div now directly contains the grid and will span full width -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"> 
+            <!-- software Skills -->
+            <div class="card bg-gray-50 p-6 rounded-xl">
+                <div class="w-12 h-12 mb-4 bg-indigo-50 rounded-lg flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-center mb-3 text-gray-800">Software Skills</h3>
+                <div class="flex flex-wrap justify-center gap-2">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Python</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Pandas</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">matplotlib</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">seaborn</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">scikit-learn</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Brian2</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Quantum Espresso</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Origin</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">MS office</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Comsol Multiphysics</span>
+                </div>
+            </div>
+            
+            <!-- Technical & Research Skills -->
+            <div class="card bg-gray-50 p-6 rounded-xl">
+                <div class="w-12 h-12 mb-4 bg-indigo-50 rounded-lg flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-center mb-3 text-gray-800">Technical & Research Skills</h3>
+                <div class="flex flex-wrap justify-center gap-2">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm"> Material Synthesis and Processing</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Neuromorphic measurements</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Device Fabrication</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Data Visualization</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm"> Literature review</span>                        
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Scientific writing</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Conference/Poster presentation</span>
+                </div>
+            </div>
+            
+            <!-- Instrumentation Skills -->
+            <div class="card bg-gray-50 p-6 rounded-xl">
+                <div class="w-12 h-12 mb-4 bg-indigo-50 rounded-lg flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a3 3 0 11-6 0 3 3 0 016 0zM7 10a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-center mb-3 text-gray-800">Instrumentation Skills</h3>
+                <div class="flex flex-wrap justify-center gap-2">
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Pulsed Laser Deposition (PLD)</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Chemical Vapour Deposition (CVD)</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Spin Coating</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">DC/ RF Sputtering</span>
+                        <span class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">Probe Station</span>
+                </div>
+            </div>
+            
+            <!-- Characterization and Analysis skills -->
+            <div class="card bg-gray-50 p-6 rounded-xl">
+                <div class="w-12 h-12 mb-4 bg-indigo-50 rounded-lg flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-center mb-3 text-gray-800">Characterization and Analysis skills</h3>
+                <div class="flex flex-wrap justify-center gap-2">
+                        <div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">FESEM data analysis</div>
+                        <div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">XPS data analysis</div>
+                        <div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">XRD analysis and filtering</div>
+                        <div class="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm"> UV/PL spectroscopy analysis</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="Certifications" class="py-20 px-6 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Certifications
+                </h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                    Credentials that strengthen my academic and research pursuits
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Qiskit Global Summer School 2025</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>IBM</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>Aug 29, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Geospatial Intelligence Applications and challenges in the big data era</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>ANRF, Govt. of India & IIIT Sri City</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>June 10-14, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">SQL (Basic)</h3>
+                    <p class="text-gray-600 mb-4">Fundamentals and applications</p>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>HackerRank</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>june 10, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Quantum Computing fundamentals and applications</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>CDAC Hyderabad - IIIT Roorkee - MeitY</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>May 3-25, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Basics of Quantum Information</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>IBM</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>May 19, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Genrative AI fundamentals</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>HCL GUVI</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>May 2, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Deep Learning fundamentals</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>HCL GUVI</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>May 1, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">AI fundamentals</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>HCL GUVI</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>May 1, 2025</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">INUP-i2i Nanoelectronics and Nanophotonics Familiarization Workshop</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>IIT Madrs(CNNP) - MeitY, Govt. of India</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>July 8-10, 2024</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Wonders of Astrophysics</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>Indian Institute of Astrophysics(IIA)</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>June 1-4, 2024</span>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-xl testimonial-card transition">
+                    <h3 class="text-xl font-semibold mb-3">Python</h3>
+                    <div class="flex items-center text-indigo-600 text-sm mb-2">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4极h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                        <span>HackerRank</span>
+                    </div>
+                    <div class="flex items-center text-gray-500 text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2极 0 002 2z"></path>
+                        </svg>
+                        <span>June 29, 2022</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> 
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-gray-800">
+                    Get In Touch
+                </h2>
+                <p class="max-w-2xl mx-auto text-lg text-gray-500">
+                    <!-- i have to think about subtext, later -->
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-4 text-gray-800">Contact Information</h3>
+                    <p class="text-gray-600 mb-6">
+                        Feel free to reach out to me. I'mlooking for research collaborations, internships, and PhD opportunities worldwide.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-700">Email</h4>
+                                <p class="text-gray-500">meunalshete111@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                                <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-700">Location</h4>
+                                <p class="text-gray-500">Mumbai, Maharashtra, India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-medium text-gray-700 mb-4">Connect on Social</h4>
+                        <div class="flex space-x-4">
+                            <a href="https://www.linkedin.com/in/mrunal-shete-phy/" class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition duration-300">
+                                <svg class="w-5 h-5 text-indigo-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+                                    <path fill="currentColor" d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
+                                </svg>
+                            </a>
+                            <a href="https://bsky.app/profile/mrunalshete.bsky.social" class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition duration-300">
+                                <svg class="w-5 h-5 text-indigo-600" xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="bi bi-bluesky" viewBox="0 0 16 16">
+                                    <path fill="currentColor" d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.102.218-.379 1.11-1.855 5.444-5.231 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <svg class="w-8 h-8 text-indigo-400" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L3 7L12 12L21 7L12 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 17L12 22L21 17" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3 12L12 17L21 12" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="text-xl font-bold text-indigo-400">Mrunal Shete</span>
+                    </div>
+                    <p class="mt-4 text-gray-400">
+                        Physics Postgraduate | Neuromorphic devices | Data science
+                    </p>
+                </div>
+                <div>
+                    <p class="text-gray-400 text-center md:text-right">
+                        &copy; <span id="year"></span> Mrunal Shete. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        const slides = [...document.querySelectorAll('.slide')];
+        const progress = document.getElementById('progress');
+        let idx = 0;
+
+        function render() {
+            slides.forEach(sl => sl.className = 'slide');
+            const total = slides.length;
+            const left = (idx - 1 + total) % total;
+            const right = (idx + 1) % total;
+            slides[idx].classList.add('active');
+            slides[left].classList.add('left');
+            slides[right].classList.add('right');
+            progress.style.width = ((idx) / (total - 1)) * 100 + '%';
+        }
+
+        document.getElementById('prev').addEventListener('click', () => {
+            idx = (idx - 1 + slides.length) % slides.length;
+            render();
+        });
+        document.getElementById('next').addEventListener('click', () => {
+            idx = (idx + 1) % slides.length;
+            render();
+        });
+
+        render();
+
+        const softwareSlides = [...document.querySelectorAll('.software-slide')];
+        const softwareProgress = document.getElementById('software-progress');
+        let softwareIdx = 0;
+
+        function renderSoftware() {
+            softwareSlides.forEach(sl => sl.className = 'software-slide');
+            const total = softwareSlides.length;
+            const left = (softwareIdx - 1 + total) % total;
+            const right = (softwareIdx + 1) % total;
+            softwareSlides[softwareIdx].classList.add('active');
+            softwareSlides[left].classList.add('left');
+            softwareSlides[right].classList.add('right');
+            softwareProgress.style.width = ((softwareIdx) / (total - 1)) * 100 + '%';
+        }
+
+        document.getElementById('software-prev').addEventListener('click', () => {
+            softwareIdx = (softwareIdx - 1 + softwareSlides.length) % softwareSlides.length;
+            renderSoftware();
+        });
+        
+        document.getElementById('software-next').addEventListener('click', () => {
+            softwareIdx = (softwareIdx + 1) % softwareSlides.length;
+            renderSoftware();
+        });
+
+        renderSoftware();
+    </script>
+</body>
+</html>
